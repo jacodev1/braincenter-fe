@@ -1,0 +1,34 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>Benvenuto</mat-card-title>
+      <mat-card-subtitle>Accedi per continuare</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput type="text" [(ngModel)]="credentials.username" #usernameModel="ngModel" name="username" required>
+          <mat-error *ngIf="usernameModel.hasError('required')">
+            Il campo username è obbligatorio
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" [(ngModel)]="credentials.password" #passwordModel="ngModel" name="password" required>
+          <mat-error *ngIf="passwordModel.hasError('required')">
+            Il campo password è obbligatorio
+          </mat-error>
+        </mat-form-field>
+
+        <div class="actions">
+           <button matButton="outlined" [disabled]="!loginForm.valid">Accedi</button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
